@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Receipt - AISE</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f4f7;
+    }
+    .container {
+        max-width: 450px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        color: #2a4d85;
+        margin-bottom: 20px;
+    }
+    .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .label {
+        font-weight: bold;
+        color: #333;
+    }
+    .value {
+        color: #555;
+    }
+    .paid-box {
+        background: #e6ffe6;
+        color: #008000;
+        text-align: center;
+        padding: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2a4d85;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1d355f;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Payment Receipt</h2>
+
+    <div class="paid-box">₹3700 Paid Successfully</div>
+
+    <div class="row">
+        <div class="label">Paid To:</div>
+        <div class="value">Aishe.gov.in</div>
+    </div>
+
+    <div class="row">
+        <div class="label">College Name:</div>
+        <div class="value">Vivekananda Global College of Nursing, Kummangudi</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Amount:</div>
+        <div class="value">₹3700</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Payment Date:20-11-2025</div>
+        <div class="value" id="date"></div>
+    </div>
+
+    <button onclick="downloadReceipt()">Download Receipt</button>
+</div>
+
+<script>
+    // Auto-generate today's date
+    document.getElementById("date").innerText = new Date().toLocaleDateString();
+
+    // Download page as PDF using browser print
+    function downloadReceipt() {
+        window.print();
+    }
+</script>
+
+</body>
+</html>
